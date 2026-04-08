@@ -1,0 +1,16 @@
+{
+  "name": "inventory-db",
+  "version": "1.0.0",
+  "description": "Inventory Database APIs with SQLite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"No tests\" & exit 0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "sqlite3": "^5.1.7"
+  }
+}
+

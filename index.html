@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeerostock Inventory Search</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .search-form { background: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; }
+        input, select, button { padding: 8px; margin-bottom: 10px; width: 100%; max-width: 200px; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; width: auto; }
+        button:hover { background: #0056b3; }
+        #results { }
+        .result-item { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 4px; }
+        .no-results { text-align: center; color: #666; font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <h1>Zeerostock Inventory Search</h1>
+    
+    <form id="searchForm" class="search-form">
+        <label for="q">Product Name (q):</label>
+        <input type="text" id="q" placeholder="e.g., laptop">
+
+        <label for="category">Category:</label>
+        <select id="category">
+            <option value="">All Categories</option>
+            <option value="electronics">Electronics</option>
+            <option value="furniture">Furniture</option>
+        </select>
+
+        <label for="minPrice">Min Price:</label>
+        <input type="number" id="minPrice" placeholder="0" min="0" step="0.01">
+
+        <label for="maxPrice">Max Price:</label>
+        <input type="number" id="maxPrice" placeholder="2000" min="0" step="0.01">
+
+        <button type="submit">Search Inventory</button>
+    </form>
+
+    <div id="results"></div>
+
+    <script>
+        const form = document.getElementById('searchForm');
+        const resultsDiv = document.getElementById('results');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const q = document.getElementById('q').value;
+            const category = document.getElementById('category').value;
+            const minPrice = document.getElementById('minPrice').value;
+            const maxPrice = document.getElementById('maxPrice').value;
+
+            const params = new URLSearchParams();
+            if (q) params.append('q', q);
+            if (category) params.append('category', category);
+            if (minPrice) params.append('minPrice', minPrice);
+            if (maxPrice) params.append('maxPrice', maxPrice);
+
+            try {
+                const response = await fetch(`http://localhost:3000/search?${params}`);
+                const items = await response.json();
+
+                if (items.length === 0) {
+                    resultsDiv.innerHTML = '<p class="no-results">No results found.</p>';
+                } else {
+                    let html = '<table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th></tr></thead><tbody>';
+                    items.forEach(item => {
+                        html += `<tr>
+                            <td>${item.id}</td>
+                            <td>${item.name}</td>
+                            <td>${item.category}</td>
+                            <td>$${item.price.toFixed(2)}</td>
+                        </tr>`;
+                    });
+                    html += '</tbody></table>';
+                    resultsDiv.innerHTML = html;
+                }
+            } catch (err) {
+                resultsDiv.innerHTML = '<p class="no-results">Error fetching results. Ensure server is running on port 3000.</p>';
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>
+

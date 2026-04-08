@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "name": "Dell Laptop XPS 13",
+    "category": "electronics",
+    "price": 999.99
+  },
+  {
+    "id": 2,
+    "name": "HP Laptop Pavilion",
+    "category": "electronics",
+    "price": 599.99
+  },
+  {
+    "id": 3,
+    "name": "Apple MacBook Air",
+    "category": "electronics",
+    "price": 1299.00
+  },
+  {
+    "id": 4,
+    "name": "Gaming Mouse Logitech",
+    "category": "electronics",
+    "price": 49.99
+  },
+  {
+    "id": 5,
+    "name": "Office Chair Ergonomic",
+    "category": "furniture",
+    "price": 199.99
+  },
+  {
+    "id": 6,
+    "name": "Desk Wooden Large",
+    "category": "furniture",
+    "price": 299.50
+  },
+  {
+    "id": 7,
+    "name": "Bookshelf Oak",
+    "category": "furniture",
+    "price": 149.00
+  },
+  {
+    "id": 8,
+    "name": "Lenovo ThinkPad",
+    "category": "electronics",
+    "price": 799.99
+  },
+  {
+    "id": 9,
+    "name": "Samsung Monitor 27in",
+    "category": "electronics",
+    "price": 249.99
+  },
+  {
+    "id": 10,
+    "name": "IKEA Lamp Table",
+    "category": "furniture",
+    "price": 79.99
+  },
+  {
+    "id": 11,
+    "name": "Wireless Keyboard",
+    "category": "electronics",
+    "price": 59.99
+  },
+  {
+    "id": 12,
+    "name": "Coffee Table Glass",
+    "category": "furniture",
+    "price": 129.99
+  }
+]
+
